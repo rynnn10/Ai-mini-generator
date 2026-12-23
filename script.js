@@ -1,7 +1,5 @@
 // --- 1. CONFIG & UTILS ---
 
-// PENTING: Menggunakan variabel sistem 'apiKey' untuk keamanan.
-const apiKey = "AIzaSyDqQBdvNbTwypaHWLjETx_DBdCHf_djdYQ"; 
 const MODEL_NAME = "gemini-2.5-flash-preview-09-2025";
 
 const dSin = (d) => Math.sin(d * (Math.PI / 180));
@@ -278,6 +276,8 @@ async function sendMessage() {
     chatContainer.scrollTop = chatContainer.scrollHeight;
 
     try {
+        const apiKey = await window.kunciAI();
+        if (!apiKey) throw new Error("Masukkan kunci Gemini dulu (tombol Kunci AI di kiri bawah).");
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${apiKey}`;
         
         const response = await fetch(url, {
